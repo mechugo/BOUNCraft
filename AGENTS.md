@@ -12,7 +12,7 @@ for the EffectCraft community.
 | `tools/zip-README.txt` | The `README.txt` that goes in the release zip. |
 | `images/` | README images. |
 
-One version is current (2.2 today). Older ones live only in their releases.
+One version is current (2.3 today). Older ones live only in their releases.
 
 ## Rules
 
@@ -21,15 +21,22 @@ One version is current (2.2 today). Older ones live only in their releases.
    other app" instead.
 2. **Never rename the controls.** The expressions find them by name, so renaming breaks layers already
    bounced:
-   - Since 2.2 each bounced property has its own Slider / Checkbox Controls, `<property> - <value>`:
+   - Since 2.3 each bounced property has one effect, `<property> - Overshoot` or
+     `<property> - Bounce Back`: a Slider Control holding every value (`Amplitude`, `Frequency`,
+     `Decay`, `Floor`, or `Elasticity`, `Gravity`, `Max Bounces`). The app only makes it from an inline
+     preset (`app.run("anim.applyPreset")`), which isn't an advertised feature, so `addGroup` checks the
+     result and falls back to the separate controls below. Export to other formats keeps only the
+     effect's first value: that's what **Separate sliders** is for.
+   - 2.2, and **Separate sliders**, have one Slider / Checkbox Control per value, `<property> - <value>`:
      `Scale - Amplitude`, `Scale - Frequency`, `Scale - Decay`, `Scale - Floor` (only when it's on),
      or `Elasticity`, `Gravity` and `Max Bounces` for Bounce Back.
    - 2.0 and 2.1 had one set per layer (`Overshoot - On`, `Overshoot - Amplitude`, `Bounce - On`,
      `Bounce - Elasticity`...). The script must keep reading them.
    - The first line of every expression, `// BOUNCraft - Overshoot` or `// BOUNCraft - Bounce Back`,
      and the `// Change the values here:` line: Bake, Remove and From Layer rely on them.
-   - Cleaning up controls must look at the whole layer (shapes, text and masks too), or it deletes
-     controls still in use.
+   - Cleaning up removes only effects that the replaced expressions read (or a whole `<property> -
+     Overshoot` / `- Bounce Back` effect) and that no expression on the layer reads any more: shapes,
+     text and masks too. People have controls called `Wiggle - Frequency`: never delete by ending alone.
 3. **No plug-in.** 2.0 shipped an optional effect plug-in (ids `com.hugomec.bouncraft.overshoot` /
    `com.hugomec.bouncraft.bounce`); it confused people and was dropped in 2.1. The script no longer
    adds those effects, but keep the code that reads them, so layers made with the plug-in still work
@@ -64,8 +71,9 @@ EffectCraft restarts.
 **EffectCraft quirks the script relies on.**
 - `alert()` only prints to the console: messages go to the panel's status line.
 - An image control needs an explicit `preferredSize`.
-- A docked panel takes its dock's size; a fixed width there adds scroll bars. Docked panels may show
-  scroll bars anyway (storytold/effectcraft#2796); that's EffectCraft's, not the script's.
+- A docked panel takes its dock's size, even when that's too small: the end is cut off, with no scroll
+  bars, unless the script makes the panel bigger in `onResize` (see `relayout`).
+- Static text never wraps: `wrap` breaks the status line.
 - `prompt()` returns its default: name things with an edit text in the panel instead.
 - Arrow characters render tiny in the UI font: the Advanced arrow is drawn in the button's `onDraw`.
 - A hidden control (`visible = false`) takes no room after `layout.layout(true)`.

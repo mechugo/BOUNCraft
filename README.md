@@ -1,4 +1,4 @@
-<p align="center"><img src="images/hero.png" alt="BOUNCraft 2.2: overshoot, bounce back and presets for EffectCraft, in one click"></p>
+<p align="center"><img src="images/hero.png" alt="BOUNCraft 2.3: overshoot, bounce back and presets for EffectCraft, in one click"></p>
 
 # BOUNCraft
 
@@ -37,13 +37,14 @@ or Z), **Bake** into keyframes and **Remove**.
 2. Select the layer and choose the property, the type and a preset.
 3. Press **Bounce It**.
 
-To change it later, use the sliders in Effect Controls. Each property has its own, so Position and
-Scale on the same layer can bounce differently.
+To adjust it later, change the values in Effect Controls. Each property has its own effect, so Position
+and Scale on the same layer can bounce differently.
 
-<p align="center"><img src="images/controls.png" alt="Effect Controls with separate sliders for Position and Scale" width="340"></p>
+<p align="center"><img src="images/controls.png" alt="Effect Controls with one effect for Position and one for Scale" width="340"></p>
 
-Prefer a clean layer? Turn on **Values in the expression** in Advanced and the values go into the
-expression, with no controls added.
+**Values** in Advanced picks where they go: **One effect** per property, **Separate sliders**, or **In the
+expression**, with nothing added to the layer. Exporting the project to another format? Pick one of the
+last two first, or **Bake**.
 
 ## Credits
 
